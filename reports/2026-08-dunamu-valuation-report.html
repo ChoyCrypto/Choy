@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>두나무(Dunamu) 기업가치 평가 리포트</title>
+<style>
+@page {
+  size: A4;
+  margin: 17mm 15mm 16mm 15mm;
+  @bottom-center {
+    content: "두나무 기업가치 평가 리포트  ·  2026년 8월  ·  " counter(page) " / " counter(pages);
+    font-family: "Noto Sans CJK KR", sans-serif; font-size: 7.5pt; color: #94a3b8;
+  }
+}
+@page :first { margin: 0; @bottom-center { content: ""; } }
+
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans CJK KR", "NanumGothic", sans-serif;
+  font-size: 9.3pt; line-height: 1.62; color: #1e293b; margin: 0;
+}
+h1,h2,h3,h4 { font-family: "Noto Sans CJK KR", sans-serif; color: #0f172a; margin: 0; }
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 297mm; padding: 30mm 22mm 20mm 22mm;
+  background: linear-gradient(160deg, #0b1d3a 0%, #143a63 55%, #1d5a8a 100%);
+  color: #fff; page-break-after: always; position: relative;
+}
+.cover .kicker { font-size: 9pt; letter-spacing: 3.5px; color: #7dd3fc; font-weight: 700; }
+.cover h1 { color: #fff; font-size: 33pt; line-height: 1.22; margin: 14mm 0 0 0; font-weight: 800; letter-spacing: -0.5px; }
+.cover .sub { font-size: 12.5pt; color: #cbd5e1; margin-top: 6mm; line-height: 1.6; font-weight: 300; }
+.cover .rule { width: 42mm; height: 3px; background: #38bdf8; margin: 9mm 0; }
+.cover-box {
+  position: absolute; left: 22mm; right: 22mm; bottom: 24mm;
+  border-top: 1px solid rgba(255,255,255,.28); padding-top: 7mm;
+}
+.cover-grid { display: table; width: 100%; }
+.cover-grid > div { display: table-cell; width: 25%; padding-right: 4mm; }
+.cover-grid .lbl { font-size: 7.5pt; color: #93c5fd; letter-spacing: .8px; }
+.cover-grid .val { font-size: 15pt; font-weight: 800; color: #fff; margin-top: 1.5mm; }
+.cover-grid .val small { font-size: 8.5pt; font-weight: 400; color: #cbd5e1; display:block; margin-top:1mm;}
+.cover .meta { position: absolute; left: 22mm; bottom: 12mm; font-size: 8pt; color: #94a3b8; }
+
+/* ---------- Sections ---------- */
+h2 {
+  font-size: 14pt; margin: 9mm 0 4mm 0; padding-bottom: 2mm;
+  border-bottom: 2.2px solid #143a63; color: #0b1d3a; letter-spacing: -0.3px;
+}
+h2 .num { color: #2b7cb8; font-weight: 800; margin-right: 3mm; }
+h3 { font-size: 10.6pt; margin: 6mm 0 2.5mm 0; color: #143a63; }
+h3::before { content: "▍"; color: #38bdf8; margin-right: 1.5mm; }
+h4 { font-size: 9.5pt; margin: 4mm 0 2mm 0; color: #334155; }
+p { margin: 0 0 2.6mm 0; }
+ul { margin: 0 0 3mm 0; padding-left: 5.2mm; }
+li { margin-bottom: 1.4mm; }
+strong { color: #0b1d3a; }
+.sec { page-break-inside: avoid; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm 0; font-size: 8.6pt; }
+th {
+  background: #0f2f52; color: #fff; font-weight: 600; padding: 2.1mm 2.2mm;
+  text-align: center; border: 1px solid #0f2f52; font-size: 8.3pt;
+}
+td { padding: 1.9mm 2.2mm; border: 1px solid #dbe3ec; text-align: right; }
+td.l { text-align: left; }
+td.c { text-align: center; }
+tbody tr:nth-child(even) { background: #f6f9fc; }
+tr.hl td { background: #e8f2fb !important; font-weight: 700; color: #0b1d3a; }
+tr.tot td { background: #0f2f52 !important; color: #fff; font-weight: 700; border-color:#0f2f52;}
+.neg { color: #c0392b; }
+.pos { color: #1a7f5a; }
+caption { caption-side: bottom; text-align: left; font-size: 7.5pt; color: #64748b; padding-top: 1.5mm; }
+
+/* ---------- Callouts ---------- */
+.callout {
+  background: #f1f7fd; border-left: 3.5px solid #2b7cb8; padding: 3mm 4mm;
+  margin: 3.5mm 0; font-size: 8.9pt; page-break-inside: avoid;
+}
+.callout.warn { background: #fef6f0; border-left-color: #d97706; }
+.callout .t { font-weight: 800; color: #0b1d3a; display:block; margin-bottom:1.5mm; font-size:9.2pt;}
+
+.kpis { display: table; width: 100%; margin: 4mm 0; border-spacing: 2mm 0; }
+.kpi { display: table-cell; width: 25%; background: #f6f9fc; border: 1px solid #dbe3ec;
+       border-top: 3px solid #2b7cb8; padding: 3mm 2.5mm; text-align: center; }
+.kpi .k { font-size: 7.4pt; color: #64748b; letter-spacing: .3px; }
+.kpi .v { font-size: 14pt; font-weight: 800; color: #0b1d3a; margin: 1mm 0 .5mm 0; }
+.kpi .d { font-size: 7.2pt; color: #94a3b8; }
+
+.tag { display:inline-block; background:#0f2f52; color:#fff; font-size:7.2pt; padding:.6mm 2mm;
+       border-radius: 2px; margin-right:1.5mm; vertical-align: middle;}
+.tag.g { background:#1a7f5a; } .tag.r { background:#b03a2e; } .tag.y { background:#b7791f; }
+
+.note { font-size: 7.6pt; color: #64748b; margin-top: 1.5mm; line-height:1.5; }
+figure { margin: 4mm 0; page-break-inside: avoid; }
+figcaption { font-size: 7.6pt; color: #64748b; margin-top: 1.5mm; }
+.pb { page-break-before: always; }
+a { color: #1d5a8a; text-decoration: none; }
+.src td { font-size: 7.6pt; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div class="kicker">EQUITY RESEARCH · PRE-IPO</div>
+  <h1>두나무(Dunamu)<br>기업가치 평가 리포트</h1>
+  <div class="rule"></div>
+  <div class="sub">
+    업비트 운영사 · 네이버파이낸셜 포괄적 주식교환 진행 중<br>
+    거래대금 사이클 하강 국면에서의 정상화 이익 기반 밸류에이션
+  </div>
+
+  <div class="cover-box">
+    <div class="cover-grid">
+      <div>
+        <div class="lbl">적정 기업가치 (중심값)</div>
+        <div class="val">10.9조원<small>레인지 9.5조 ~ 12.5조</small></div>
+      </div>
+      <div>
+        <div class="lbl">적정 주당가치</div>
+        <div class="val">317,000원<small>발행주식 약 3,440만주</small></div>
+      </div>
+      <div>
+        <div class="lbl">주식교환 산정가액</div>
+        <div class="val">15.1조원<small>주당 439,252원 (2025.11)</small></div>
+      </div>
+      <div>
+        <div class="lbl">밸류에이션 갭</div>
+        <div class="val">&minus;28%<small>산정가액 대비 중심값</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta">
+    작성일 2026년 8월 20일 &nbsp;|&nbsp; 기준 데이터: 2026년 반기보고서(2026.8.14 공시) 및 공개 보도자료<br>
+    본 문서는 공개 자료에 기반한 분석이며, 투자 권유 또는 매매 추천이 아닙니다.
+  </div>
+</div>
+
+<!-- ================= 1. EXEC SUMMARY ================= -->
+<h2><span class="num">01</span>Executive Summary</h2>
+
+<p>두나무는 국내 1위 디지털자산 거래소 <strong>업비트</strong>를 운영하는 사업자로, 2026년 현재
+<strong>네이버파이낸셜과의 포괄적 주식교환</strong>을 통해 네이버 그룹으로 편입되는 절차를 밟고 있다.
+평가 시점 현재 두 가지 상반된 힘이 동시에 작용한다 — <strong>실적은 사이클 저점</strong>에 있고,
+<strong>지배구조·규제 환경은 전환점</strong>에 있다.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">2026년 상반기 영업수익</div><div class="v">4,081억</div><div class="d">전년비 &minus;49.1%</div></div>
+  <div class="kpi"><div class="k">2026년 상반기 영업이익</div><div class="v">1,115억</div><div class="d">전년비 &minus;79.7%</div></div>
+  <div class="kpi"><div class="k">2025년 말 자본총계</div><div class="v">6.20조</div><div class="d">전년비 +5.4%</div></div>
+  <div class="kpi"><div class="k">업비트 거래대금 점유율</div><div class="v">60.0%</div><div class="d">2026년 6월 기준</div></div>
+</div>
+
+<h3>핵심 결론</h3>
+<ul>
+  <li><strong>정상화 이익 기준 적정 기업가치는 10.9조원(주당 약 317,000원)</strong>으로 산출된다.
+      SOTP(영업가치 + 비영업자산) 방식에 Bear/Base/Bull 시나리오를 25:50:25로 가중한 값이며,
+      레인지는 9.5조~12.5조원이다.</li>
+  <li>이는 2026년 4월 장외시장 시세(주당 302,000원, 시총 약 10.4조원) 및 재무적투자자(FI)들의
+      장부가 평가(11조~12조원 수준)와 <strong>사실상 수렴</strong>한다. 세 개의 독립적 관점이 10~12조원대에
+      모인다는 점이 본 평가의 신뢰 근거다.</li>
+  <li>반면 <strong>네이버파이낸셜 주식교환 산정가액 15.1조원은 중심값 대비 약 39% 높다.</strong>
+      이 갭은 (i) 원화 스테이블코인 사업권 옵션가치, (ii) 네이버 커머스·페이 트래픽과의 결합 시너지,
+      (iii) 경영권 프리미엄이 선반영된 결과로 해석된다. 즉 <strong>산정가액은 "현재 실적"이 아니라
+      "합병 이후 시나리오"를 가격에 담고 있다.</strong></li>
+  <li>가장 큰 단일 변수는 실적이 아니라 <strong>규제</strong>다. 디지털자산기본법에 논의 중인
+      <strong>거래소 대주주 지분 20% 상한</strong>이 원안대로 도입되면 네이버파이낸셜이 두나무 지분 100%를
+      보유하는 구조 자체가 성립하지 않는다. 2026년 7월 규제합리화위원회의 완화 권고로 방향은 우호적으로
+      돌아섰으나, 입법 확정 전까지 딜 리스크는 해소되지 않는다.</li>
+</ul>
+
+<div class="callout">
+  <span class="t">한 줄 요약</span>
+  두나무의 <strong>본질가치는 약 11조원</strong>이고, <strong>합병가액 15.1조원은 스테이블코인·네이버 시너지라는
+  아직 실현되지 않은 옵션에 대한 선지급</strong>이다. 따라서 두나무 지분에 대한 투자 판단은
+  "업비트가 얼마를 버는가"보다 <strong>"디지털자산기본법이 어떻게 통과되는가"</strong>에 더 크게 좌우된다.
+</div>
+
+<h3>투자 포인트 요약</h3>
+<table>
+  <thead><tr><th style="width:16%">축</th><th style="width:42%">현재 상태</th><th style="width:26%">밸류에이션 함의</th><th style="width:16%">방향</th></tr></thead>
+  <tbody>
+    <tr><td class="l">수익성</td><td class="l">2분기 영업이익률 13.5%까지 하락 (2024년 68.5% → 2025년 55.8%)</td><td class="l">고정비 레버리지 역전, 사이클 저점 확인</td><td class="c"><span class="tag r">부정</span></td></tr>
+    <tr><td class="l">시장지위</td><td class="l">업비트 점유율 60.0%, 빗썸 32.0% — 양강 92% 과점</td><td class="l">시장 축소에도 점유율 방어, 회복 시 레버리지</td><td class="c"><span class="tag g">긍정</span></td></tr>
+    <tr><td class="l">재무구조</td><td class="l">자본총계 6.20조, 부채비율 112.4%로 개선, 순현금 구조</td><td class="l">비영업자산이 시총의 약 40% — 하방 방어선</td><td class="c"><span class="tag g">긍정</span></td></tr>
+    <tr><td class="l">수익 다변화</td><td class="l">거래수수료 의존도 약 97%</td><td class="l">단일 수익원 리스크, 멀티플 디스카운트 요인</td><td class="c"><span class="tag r">부정</span></td></tr>
+    <tr><td class="l">지배구조</td><td class="l">네이버파이낸셜 주식교환 2026.12.31로 2차 연기</td><td class="l">완료 시 IPO 경로 확보, 무산 시 밸류 재산정</td><td class="c"><span class="tag y">중립</span></td></tr>
+    <tr><td class="l">규제</td><td class="l">대주주 지분 20% 상한 논의 / 규제합리화위 완화 권고</td><td class="l">딜 성립 여부를 결정하는 최대 변수</td><td class="c"><span class="tag y">중립</span></td></tr>
+    <tr><td class="l">소송</td><td class="l">FIU 영업 일부정지 처분 취소 1심 승소 (2026.4)</td><td class="l">최악 시나리오 제거, 단 금융위 항소 중</td><td class="c"><span class="tag g">긍정</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ================= 2. BUSINESS ================= -->
+<h2 class="pb"><span class="num">02</span>사업 구조와 시장 지위</h2>
+
+<h3>2.1 수익 모델 — 단일 엔진 구조</h3>
+<p>두나무의 연결 영업수익은 <strong>약 97%가 업비트 거래수수료</strong>에서 발생한다. 이는 두나무 손익이
+사실상 <strong>국내 원화마켓 거래대금의 1차 함수</strong>임을 의미한다. 거래대금이 절반으로 줄면 매출도 절반이
+되지만, 인건비·전산운영비·마케팅비 등 고정비는 그만큼 줄지 않기 때문에 <strong>영업이익은 매출보다 훨씬 빠르게
+훼손</strong>된다. 2026년 상반기가 정확히 그 구간이다 — 매출은 49.1% 감소했는데 영업이익은 79.7% 감소했다.</p>
+
+<p>보조 사업으로는 비상장주식 거래 플랫폼 <strong>증권플러스 비상장</strong>, 국내·해외주식 플랫폼 <strong>증권플러스</strong>,
+법인 대상 <strong>업비트 커스터디</strong>, Web3 인프라 브랜드 <strong>기와</strong>, <strong>업비트 NFT</strong> 등이 있으나,
+현 시점에서 연결 손익에 의미 있게 기여하는 수준은 아니다. 다만 합병 이후 <strong>원화 스테이블코인</strong> 사업이
+더해질 경우 처음으로 "거래수수료가 아닌" 구조적 수익원이 생긴다는 점에서, 이는 밸류에이션상 옵션가치로 다뤄야 한다.</p>
+
+<h3>2.2 시장 지위 — 축소되는 파이 안에서의 과점</h3>
+<table>
+  <thead><tr><th style="width:34%">지표</th><th>수치</th><th>시점 / 비고</th></tr></thead>
+  <tbody>
+    <tr><td class="l">업비트 거래대금 점유율</td><td>60.0%</td><td class="l">2026년 6월, 코인게코 기준</td></tr>
+    <tr><td class="l">빗썸 점유율</td><td>32.0%</td><td class="l">양강 합산 92% 이상</td></tr>
+    <tr><td class="l">코인원 점유율</td><td>6.2%</td><td class="l">3위권 이하 존재감 미미</td></tr>
+    <tr class="hl"><td class="l">국내 5대 거래소 2분기 거래대금</td><td>1,464억 달러</td><td class="l">전년 동기 2,897억 달러 대비 &minus;49.5%</td></tr>
+    <tr><td class="l">글로벌 거래소 순위</td><td>30위권</td><td class="l">한때 세계 2위 → 국내 시장 위축 반영</td></tr>
+  </tbody>
+  <caption>출처: 코인게코, 이투데이, 비즈워치 (2026년)</caption>
+</table>
+
+<div class="callout warn">
+  <span class="t">구조적 관전 포인트 — 점유율은 지켰지만 파이가 반으로 줄었다</span>
+  업비트는 국내 과점 지위를 유지하고 있으나, <strong>시장 자체가 1년 만에 절반</strong>이 되었다.
+  거래소 간 <strong>수수료 방어전</strong>과 <strong>신규 코인 상장 경쟁</strong>이 격화되고 있어, 향후 회복 국면에서도
+  실효 수수료율(take rate) 하락 압력이 병존한다. 즉 <strong>거래대금 회복 = 이익 회복</strong>이 과거만큼
+  선형적이지 않을 수 있다.
+</div>
+
+<h3>2.3 스테이블코인 — 점유율 구도가 다른 유일한 영역</h3>
+<p>주목할 점은 스테이블코인 거래 시장에서는 기존 구도가 깨진다는 것이다. 2026년 6월 기준 일평균 스테이블코인
+거래대금 1위는 <strong>코인원(845.8억원, 34.8%)</strong>으로, 업비트의 절대 우위가 성립하지 않는다.
+원화 스테이블코인이 제도화될 경우 업비트의 60% 점유율이 그대로 이전되지 않을 가능성을 시사하며,
+이는 후술할 Bull 시나리오의 실현 확률을 낮추는 근거가 된다.</p>
+
+<!-- ================= 3. FINANCIALS ================= -->
+<h2 class="pb"><span class="num">03</span>재무 실적 분석</h2>
+
+<h3>3.1 연간 실적 추이</h3>
+<table>
+  <thead><tr><th style="width:28%">연결 기준 (억원)</th><th>2024</th><th>2025</th><th>2026E</th><th>2025 YoY</th><th>2026E YoY</th></tr></thead>
+  <tbody>
+    <tr><td class="l">영업수익(매출)</td><td>17,316</td><td>15,578</td><td>8,200</td><td class="neg">&minus;10.0%</td><td class="neg">&minus;47.4%</td></tr>
+    <tr><td class="l">영업이익</td><td>11,863</td><td>8,693</td><td>2,300</td><td class="neg">&minus;26.7%</td><td class="neg">&minus;73.5%</td></tr>
+    <tr><td class="l">당기순이익</td><td>9,838</td><td>7,089</td><td>2,200</td><td class="neg">&minus;27.9%</td><td class="neg">&minus;69.0%</td></tr>
+    <tr class="hl"><td class="l">영업이익률</td><td>68.5%</td><td>55.8%</td><td>28.0%</td><td class="neg">&minus;12.7%p</td><td class="neg">&minus;27.8%p</td></tr>
+    <tr><td class="l">주당 배당금(원)</td><td>11,709</td><td>5,827</td><td>&ndash;</td><td class="neg">&minus;50.2%</td><td class="c">&ndash;</td></tr>
+    <tr><td class="l">배당성향</td><td>40.6%</td><td>27.9%</td><td>&ndash;</td><td class="neg">&minus;12.7%p</td><td class="c">&ndash;</td></tr>
+  </tbody>
+  <caption>2026E는 상반기 실적의 연환산 및 하반기 소폭 회복을 가정한 본 리포트 추정치. 2023년 당기순이익은 배당성향 12.37% 역산 기준 약 8,084억원.</caption>
+</table>
+
+<h3>3.2 분기 실적 — 하강의 기울기</h3>
+<table>
+  <thead><tr><th style="width:20%">억원</th><th>1Q25</th><th>2Q25</th><th>3Q25</th><th>4Q25</th><th>1Q26</th><th>2Q26</th></tr></thead>
+  <tbody>
+    <tr><td class="l">영업수익</td><td>5,162</td><td>2,857</td><td>3,859</td><td>3,700</td><td>2,346</td><td>1,735</td></tr>
+    <tr><td class="l">영업이익</td><td>3,963</td><td>1,528</td><td>2,353</td><td>849</td><td>880</td><td>235</td></tr>
+    <tr><td class="l">당기순이익</td><td>3,205</td><td>977</td><td>2,390</td><td>517</td><td>695</td><td>389</td></tr>
+    <tr class="hl"><td class="l">영업이익률</td><td>76.8%</td><td>53.5%</td><td>61.0%</td><td>22.9%</td><td>37.5%</td><td>13.5%</td></tr>
+  </tbody>
+  <caption>3Q25·1H26 공시치를 기준으로 나머지 분기를 차감 산출. 2Q26 영업이익은 전년 동기 대비 약 85% 감소.</caption>
+</table>
+
+<figure>
+<svg width="100%" viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif">
+  <rect x="0" y="0" width="720" height="250" fill="#ffffff"/>
+  <!-- axes -->
+  <line x1="58" y1="205" x2="700" y2="205" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="9" fill="#94a3b8" text-anchor="end">
+    <text x="52" y="208">0</text><text x="52" y="163">1,500</text><text x="52" y="121">3,000</text>
+    <text x="52" y="79">4,500</text><text x="52" y="37">6,000</text>
+  </g>
+  <g stroke="#eef2f7" stroke-width="1">
+    <line x1="58" y1="160" x2="700" y2="160"/><line x1="58" y1="118" x2="700" y2="118"/>
+    <line x1="58" y1="76" x2="700" y2="76"/><line x1="58" y1="34" x2="700" y2="34"/>
+  </g>
+  <!-- bars: scale 6000 -> 171px  (205-34) -->
+  <!-- 1Q25 -->
+  <g>
+    <rect x="80"  y="58.0"  width="34" height="147.0" fill="#1d5a8a"/><rect x="118" y="92.0" width="34" height="113.0" fill="#7dd3fc"/>
+    <rect x="185" y="123.6" width="34" height="81.4" fill="#1d5a8a"/><rect x="223" y="161.4" width="34" height="43.6" fill="#7dd3fc"/>
+    <rect x="290" y="95.0"  width="34" height="110.0" fill="#1d5a8a"/><rect x="328" y="138.0" width="34" height="67.0" fill="#7dd3fc"/>
+    <rect x="395" y="99.6"  width="34" height="105.4" fill="#1d5a8a"/><rect x="433" y="180.8" width="34" height="24.2" fill="#7dd3fc"/>
+    <rect x="500" y="138.2" width="34" height="66.8" fill="#1d5a8a"/><rect x="538" y="179.9" width="34" height="25.1" fill="#7dd3fc"/>
+    <rect x="605" y="155.6" width="34" height="49.4" fill="#b03a2e"/><rect x="643" y="198.3" width="34" height="6.7" fill="#f0a58f"/>
+  </g>
+  <g font-size="9.5" fill="#475569" text-anchor="middle">
+    <text x="116" y="222">1Q25</text><text x="221" y="222">2Q25</text><text x="326" y="222">3Q25</text>
+    <text x="431" y="222">4Q25</text><text x="536" y="222">1Q26</text><text x="641" y="222" font-weight="700" fill="#b03a2e">2Q26</text>
+  </g>
+  <g font-size="8.5" fill="#0f172a" text-anchor="middle" font-weight="700">
+    <text x="97" y="53">5,162</text><text x="202" y="119">2,857</text><text x="307" y="90">3,859</text>
+    <text x="412" y="95">3,700</text><text x="517" y="133">2,346</text><text x="622" y="151" fill="#b03a2e">1,735</text>
+  </g>
+  <!-- legend -->
+  <g font-size="9" fill="#475569">
+    <rect x="80" y="238" width="11" height="9" fill="#1d5a8a"/><text x="96" y="246">영업수익</text>
+    <rect x="160" y="238" width="11" height="9" fill="#7dd3fc"/><text x="176" y="246">영업이익</text>
+    <text x="250" y="246" fill="#94a3b8">(단위: 억원)</text>
+  </g>
+</svg>
+<figcaption>[그림 1] 두나무 분기별 영업수익 및 영업이익 추이 — 2Q26 영업이익률 13.5%로 사이클 저점 근접</figcaption>
+</figure>
+
+<h3>3.3 재무상태 — 밸류에이션의 하방 방어선</h3>
+<table>
+  <thead><tr><th style="width:34%">항목</th><th>2024년 말</th><th>2025년 말</th><th>증감</th></tr></thead>
+  <tbody>
+    <tr><td class="l">자본총계</td><td>5조 8,852억</td><td>6조 2,021억</td><td class="pos">+5.4%</td></tr>
+    <tr><td class="l">예수부채(고객 예치금)</td><td>8조 532억</td><td>5조 7,833억</td><td class="neg">&minus;28.2%</td></tr>
+    <tr><td class="l">부채비율</td><td>160.3%</td><td>112.4%</td><td class="pos">&minus;47.9%p</td></tr>
+    <tr class="hl"><td class="l">고유 보유 가상자산 (장부가)</td><td>2조 5,495억</td><td>2조 2,564억</td><td class="neg">&minus;11.5%</td></tr>
+    <tr><td class="l">&nbsp;&nbsp;└ 비트코인 장부가</td><td>2조 3,945억</td><td>2조 1,359억</td><td class="neg">&minus;10.8%</td></tr>
+    <tr><td class="l">&nbsp;&nbsp;└ 비트코인 보유수량</td><td>16,839개</td><td>16,643개</td><td class="neg">&minus;196개</td></tr>
+  </tbody>
+  <caption>고객 위탁 가상자산은 재무상태표에 인식되지 않으며, 고유 가상자산은 무형자산으로 분류. BTC 편중도 약 95%.</caption>
+</table>
+
+<div class="callout warn">
+  <span class="t">숨은 평가손 — 보유 비트코인의 시가 재평가</span>
+  2025년 말 BTC 장부가는 개당 약 1억 2,830만원(약 $91,000 수준)에 형성되어 있다. 2026년 8월 현재
+  BTC 시세 약 <strong>$68,266</strong>(원달러 약 1,410원 적용 시 개당 약 9,630만원)을 대입하면
+  보유 16,643개의 시가는 <strong>약 1조 6,000억원</strong>으로, 장부가 대비 <strong>약 5,400억원의 평가 하락</strong>이
+  잠재해 있다. 본 리포트의 비영업자산 산정에는 이 시가 기준을 반영했다.
+</div>
+
+<!-- ================= 4. OWNERSHIP ================= -->
+<h2 class="pb"><span class="num">04</span>지분구조와 실제 거래 사례</h2>
+
+<h3>4.1 주주 구성의 3단 변화</h3>
+<p>2026년 상반기 두나무 주주명부는 크게 재편되었다. <strong>카카오 계열이 사실상 엑시트</strong>하고,
+그 자리를 <strong>전통 금융자본(하나금융·한화·삼성)</strong>이 채웠다. 카카오인베스트먼트는 극초기 투자 대비
+약 500배 수준의 회수를 기록한 것으로 알려졌다.</p>
+
+<table>
+  <thead><tr><th style="width:34%">주주</th><th>지분율</th><th class="l" style="width:42%">비고</th></tr></thead>
+  <tbody>
+    <tr><td class="l">송치형 회장</td><td>25.6%</td><td class="l">창업자 · 최대주주</td></tr>
+    <tr><td class="l">김형년 부회장</td><td>13.1%</td><td class="l">공동창업자</td></tr>
+    <tr><td class="l">한화투자증권</td><td>9.84%</td><td class="l">구주 추가 매입으로 3대 주주 등극 (2026.5)</td></tr>
+    <tr><td class="l">우리기술투자</td><td>7.20%</td><td class="l">초기 재무적투자자</td></tr>
+    <tr><td class="l">하나은행(하나금융지주)</td><td>6.55%</td><td class="l">신규 진입 (2026.5)</td></tr>
+    <tr><td class="l">카카오 계열</td><td>4.03%</td><td class="l">14.45% 매각 후 잔여 지분</td></tr>
+    <tr><td class="l">삼성 계열 3사</td><td>약 4%</td><td class="l">6,128억원 투자</td></tr>
+  </tbody>
+  <caption>2026년 5월 이후 기준. 창업자 2인 합산 38.7%로 경영권은 안정적.</caption>
+</table>
+
+<h3>4.2 실제 거래가격이 말하는 것 — 가장 강력한 밸류에이션 증거</h3>
+<p>비상장사 평가에서 <strong>실제 체결된 대규모 지분 거래</strong>는 어떤 모델보다 우선하는 증거다.
+2025년 말~2026년 상반기에 걸쳐 두나무 지분은 <strong>일관되게 주당 약 43.9만원</strong>에 거래되었다.</p>
+
+<table>
+  <thead><tr><th style="width:22%">시점</th><th class="l" style="width:32%">거래</th><th>지분율</th><th>거래금액</th><th>내재 기업가치</th></tr></thead>
+  <tbody>
+    <tr><td class="c">2025.11.26</td><td class="l">네이버파이낸셜 주식교환 비율 확정</td><td>100%</td><td>&ndash;</td><td><strong>15조 1,000억</strong></td></tr>
+    <tr><td class="c">2026.5</td><td class="l">카카오 보유 구주 블록딜<br><span class="note">하나금융·한화증권·삼성 3사 인수</span></td><td>14.45%</td><td>2조 2,134억</td><td><strong>15조 3,200억</strong></td></tr>
+    <tr><td class="c">2026.5</td><td class="l">삼성 계열 3사 지분 취득</td><td>약 4%</td><td>6,128억</td><td><strong>15조 3,200억</strong></td></tr>
+    <tr class="hl"><td class="c">2026.4</td><td class="l">장외시장 시세 (증권플러스 비상장)</td><td>&ndash;</td><td>주당 302,000원</td><td><strong>약 10조 4,000억</strong></td></tr>
+    <tr><td class="c">2026.4</td><td class="l">FI 장부가 기준 평가 (우리기술투자·한화투자증권)</td><td>&ndash;</td><td>&ndash;</td><td><strong>11조 ~ 12조</strong></td></tr>
+  </tbody>
+  <caption>주식교환 산정가액 주당 439,252원 = 네이버파이낸셜 2.54주(주당 122,780원). 기업가치 비율 1 : 3.06.</caption>
+</table>
+
+<div class="callout">
+  <span class="t">핵심 관찰 — 시장에는 두 개의 가격이 존재한다</span>
+  <strong>전략적·경영권 거래는 15.1조~15.3조</strong>에서 일관되게 체결되는 반면,
+  <strong>소액 유동성 시장(장외)과 회계상 공정가치는 10조~12조</strong>를 가리킨다.
+  약 <strong>3조~5조원의 갭</strong>이 경영권 프리미엄 + 합병 시너지 옵션가치에 해당하며,
+  이 갭을 인정할 것인지가 본 평가의 핵심 판단이다.
+</div>
+
+<!-- ================= 5. VALUATION ================= -->
+<h2 class="pb"><span class="num">05</span>밸류에이션</h2>
+
+<h3>5.1 방법론 선택</h3>
+<p>두나무는 (i) 이익 변동성이 극단적으로 크고, (ii) 자본총계의 상당 부분이 영업과 무관한
+현금·가상자산으로 구성되어 있다. 따라서 단순 P/E 적용은 부적절하다. 본 리포트는
+<strong>SOTP(Sum of the Parts)</strong> 구조를 채택한다.</p>
+
+<div class="callout">
+  <span class="t">평가식</span>
+  <strong>지분가치 = 거래소 영업가치(정상화 NOPAT × 목표배수) + 비영업자산(순현금 + 고유 가상자산 시가 × 할인)</strong>
+  <div class="note" style="margin-top:2mm">
+  "정상화 이익"은 강세장(2024) 과 약세장(2026)을 함께 반영한 사이클 평균 개념이다.
+  최근 4개년 영업이익 실적: 2023년 약 9,000억 &rarr; 2024년 11,863억 &rarr; 2025년 8,693억 &rarr; 2026E 2,300억.
+  </div>
+</div>
+
+<h3>5.2 비영업자산 산정</h3>
+<table>
+  <thead><tr><th class="l" style="width:44%">항목</th><th>금액(조원)</th><th class="l">근거</th></tr></thead>
+  <tbody>
+    <tr><td class="l">고유 보유 가상자산 (시가 기준)</td><td>1.71</td><td class="l">BTC 16,643개 시가 + 기타 코인</td></tr>
+    <tr><td class="l">&nbsp;&nbsp;└ 변동성·환금성 할인 20% 적용 후</td><td>1.37</td><td class="l">무형자산 분류, 단일자산 편중 95%</td></tr>
+    <tr><td class="l">자체 순현금 및 투자자산 (추정)</td><td>3.00</td><td class="l">자본총계에서 가상자산·영업자산 차감 추정</td></tr>
+    <tr class="tot"><td class="l">비영업자산 합계 (Base)</td><td>4.30</td><td class="l">Bear 3.8 / Bull 4.7 적용</td></tr>
+  </tbody>
+  <caption>고객 예치금(예수부채 5.78조)은 대응 자산과 상계되어 기업가치에 포함하지 않음. 자체 순현금은 공시 세부 항목 미공개로 추정치이며, 본 평가의 주요 불확실 요인.</caption>
+</table>
+
+<h3>5.3 시나리오별 평가</h3>
+<table>
+  <thead><tr>
+    <th class="l" style="width:16%">시나리오</th><th>정상화<br>영업이익</th><th>NOPAT<br>(세율 22%)</th><th>적용<br>배수</th>
+    <th>영업가치</th><th>비영업<br>자산</th><th>지분가치</th><th>주당가치</th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="l"><strong>Bear</strong> (25%)</td><td>4,000억</td><td>3,120억</td><td>8.0x</td><td>2.5조</td><td>3.8조</td><td><strong>6.3조</strong></td><td>183,000원</td></tr>
+    <tr class="hl"><td class="l"><strong>Base</strong> (50%)</td><td>7,000억</td><td>5,460억</td><td>11.0x</td><td>6.0조</td><td>4.3조</td><td><strong>10.3조</strong></td><td>300,000원</td></tr>
+    <tr><td class="l"><strong>Bull</strong> (25%)</td><td>11,000억</td><td>8,580억</td><td>14.0x</td><td>12.0조</td><td>4.7조</td><td><strong>16.7조</strong></td><td>486,000원</td></tr>
+    <tr class="tot"><td class="l">확률가중 평균</td><td colspan="5">25 : 50 : 25 가중</td><td><strong>10.9조</strong></td><td><strong>317,000원</strong></td></tr>
+  </tbody>
+  <caption>발행주식수 약 3,440만주 기준 (배당총액 ÷ 주당배당금 역산 및 주식교환 산정가액 역산으로 교차 검증).</caption>
+</table>
+
+<h4>시나리오 가정</h4>
+<ul>
+  <li><strong>Bear</strong> &mdash; 거래대금이 현 수준에서 고착. 수수료 경쟁으로 take rate 추가 하락.
+      스테이블코인 사업권 확보 실패 또는 코인원·빗썸에 주도권 분산. 대주주 지분 규제로 합병 무산.
+      배수 8배는 성장이 멈춘 단일 수익원 사업에 대한 하한 배수.</li>
+  <li><strong>Base</strong> &mdash; 2027~2028년 사이클 회복으로 거래대금이 2025년 수준의 70~80%까지 복귀.
+      점유율 60% 유지. 스테이블코인은 참여하되 손익 기여는 제한적. 합병은 완료되나 IPO는 중장기 과제.
+      배수 11배는 코인베이스(P/B 2.94x, LTM 적자) 대비 비상장 유동성 할인을 반영한 수준.</li>
+  <li><strong>Bull</strong> &mdash; 디지털자산기본법 통과 + 원화 스테이블코인 발행 참여 + 국내 현물 ETF 도입.
+      네이버 커머스·페이 트래픽과 결합해 수익원이 수수료 외로 확장. 네이버파이낸셜 IPO 가시화로
+      유동성 할인 소멸. 이 경우에만 15.1조 산정가액이 정당화된다.</li>
+</ul>
+
+<h3>5.4 민감도 분석</h3>
+<table>
+  <thead><tr><th class="l" style="width:24%">정상화 영업이익 ＼ 배수</th><th>8.0x</th><th>10.0x</th><th>11.0x</th><th>12.0x</th><th>14.0x</th></tr></thead>
+  <tbody>
+    <tr><td class="l">4,000억</td><td>6.8조</td><td>7.4조</td><td>7.7조</td><td>8.0조</td><td>8.7조</td></tr>
+    <tr><td class="l">5,500억</td><td>7.7조</td><td>8.6조</td><td>9.0조</td><td>9.4조</td><td>10.3조</td></tr>
+    <tr class="hl"><td class="l">7,000억</td><td>8.7조</td><td>9.8조</td><td><strong>10.3조</strong></td><td>10.8조</td><td>12.0조</td></tr>
+    <tr><td class="l">9,000억</td><td>9.9조</td><td>11.3조</td><td>12.0조</td><td>12.7조</td><td>14.1조</td></tr>
+    <tr><td class="l">11,000억</td><td>11.2조</td><td>12.9조</td><td>13.7조</td><td>14.6조</td><td>16.3조</td></tr>
+  </tbody>
+  <caption>비영업자산 4.3조 고정 가정. 산정가액 15.1조에 도달하려면 정상화 영업이익 1.1조원 + 배수 12~13배가 동시에 필요 &mdash; 2024년 최호황(1.19조) 수준의 이익이 항구적으로 유지된다는 가정과 같다.</caption>
+</table>
+
+<h3>5.5 상대가치 교차검증</h3>
+<table>
+  <thead><tr><th class="l" style="width:26%">배수</th><th>산정가액<br>15.1조</th><th>본 평가<br>10.9조</th><th>장외시세<br>10.4조</th><th class="l" style="width:24%">코인베이스 비교</th></tr></thead>
+  <tbody>
+    <tr><td class="l">P/E (2025 실적)</td><td>21.3x</td><td><strong>15.4x</strong></td><td>14.7x</td><td class="l">LTM 순손실 &minus;$9.9억, 산정 불가</td></tr>
+    <tr><td class="l">P/E (2026E)</td><td>68.6x</td><td><strong>49.5x</strong></td><td>47.3x</td><td class="l">사이클 저점 기준, 참고 제한</td></tr>
+    <tr class="hl"><td class="l">P/B (2025년 말 자본)</td><td>2.43x</td><td><strong>1.76x</strong></td><td>1.68x</td><td class="l">2.94x (2026년 2분기)</td></tr>
+    <tr><td class="l">P/S (2025 매출)</td><td>9.69x</td><td><strong>7.0x</strong></td><td>6.7x</td><td class="l">약 6.6x (시총 $397억 ÷ 매출 $60.4억)</td></tr>
+  </tbody>
+  <caption>코인베이스: 2026년 8월 기준 시가총액 약 397억 달러, LTM 매출 60.4억 달러, 2026년 2분기 순이익률 &minus;15.7%.</caption>
+</table>
+
+<p>본 평가값 10.9조원은 코인베이스 대비 <strong>P/B 40% 할인, P/S 6% 프리미엄</strong> 수준이다.
+할인 요인은 비상장 유동성 부재·단일 국가 시장 집중·수수료 의존도 97%·대주주 규제 불확실성이며,
+프리미엄 요인은 <strong>흑자 유지(코인베이스는 LTM 적자)</strong>와 <strong>60% 과점 지위</strong>다.
+두 방향의 조정이 상쇄되어 결과적으로 합리적 위치에 놓인다.</p>
+
+<!-- ================= 6. MERGER ================= -->
+<h2 class="pb"><span class="num">06</span>네이버파이낸셜 주식교환 &mdash; 딜 구조와 리스크</h2>
+
+<h3>6.1 거래 개요</h3>
+<table>
+  <thead><tr><th class="l" style="width:26%">항목</th><th class="l">내용</th></tr></thead>
+  <tbody>
+    <tr><td class="l">방식</td><td class="l">포괄적 주식교환 &mdash; 두나무는 네이버파이낸셜의 100% 자회사가 됨</td></tr>
+    <tr><td class="l">교환비율</td><td class="l">네이버파이낸셜 1 : 두나무 2.54 (두나무 1주 &rarr; 네이버파이낸셜 2.54주)</td></tr>
+    <tr><td class="l">산정 주가</td><td class="l">두나무 439,252원 / 네이버파이낸셜 122,780원</td></tr>
+    <tr><td class="l">기업가치</td><td class="l">두나무 15조 1,000억 / 네이버파이낸셜 4조 9,000억 (비율 1 : 3.06)</td></tr>
+    <tr class="hl"><td class="l">합병 후 규모</td><td class="l">약 20조원 &mdash; 커머스·페이·금융·가상자산 통합 플랫폼</td></tr>
+    <tr><td class="l">일정</td><td class="l">당초 2026.9.30 &rarr; <strong>2026.12.31로 2차 연기</strong></td></tr>
+    <tr><td class="l">후속 계획</td><td class="l">교환 완료 후 1년 내 IPO위원회 구성, 최대 7년 내 네이버파이낸셜 상장 목표</td></tr>
+    <tr><td class="l">선행 조건</td><td class="l">공정위 기업결합 승인, 네이버파이낸셜 대주주 변경 승인, 두나무 주요주주 변경 신고</td></tr>
+  </tbody>
+</table>
+
+<h3>6.2 지연 사유와 규제 변수</h3>
+<p>주식교환이 두 차례 연기된 직접적 원인은 실사나 가격 이견이 아니라 <strong>입법 불확실성</strong>이다.
+디지털자산기본법에는 <strong>거래소 대주주 지분 상한</strong> 도입이 논의되고 있으며, 검토 중인 안은 다음과 같다.</p>
+<ul>
+  <li>특수관계인 포함 <strong>개인 20% 상한</strong>, 금융위 승인 법인 <strong>34% 상한</strong></li>
+  <li>업비트·빗썸에 최소 3년, 코인원·코빗·고팍스에 최대 6년의 유예기간 부여 검토</li>
+</ul>
+<p>이 규정이 원안대로 시행되면 <strong>네이버파이낸셜의 두나무 100% 보유 구조가 원천적으로 불가능</strong>해지고,
+동시에 송치형 회장의 25.6% 지분도 상한을 초과한다. 다만 2026년 7월 <strong>규제합리화위원회가 대주주 적격성
+규제 개선을 권고</strong>하면서 방향은 완화 쪽으로 선회했고, 대주주 심사를 특금법이 아닌 디지털자산기본법 체계로
+이관하는 방안이 논의되고 있다.</p>
+
+<div class="callout warn">
+  <span class="t">추가 변수 &mdash; 한국은행의 '51% 룰'</span>
+  한국은행은 원화 스테이블코인 발행 컨소시엄에서 <strong>은행이 51% 이상 지분을 보유</strong>해야 한다는 입장을
+  고수하고 있다. 이 안이 관철되면 네이버·두나무 연합은 스테이블코인 사업에서 <strong>주도권이 아닌
+  소수지분 참여자</strong>가 된다. Bull 시나리오의 핵심 전제가 무너지는 지점이며, 하나금융이 6.55%
+  주주로 합류한 배경도 이 규제 지형과 무관하지 않다. 나아가 발행된 원화 스테이블코인을
+  <strong>업비트에 상장</strong>하는 것 자체가 이해상충 이슈로 제약될 수 있다는 관측도 병존한다.
+</div>
+
+<h3>6.3 두나무 주주 관점의 손익</h3>
+<p>기존 두나무 주주(특히 창업자 2인 및 FI)에게 이 거래는 <strong>15.1조 밸류로 유동성 있는 자산으로 전환</strong>하는
+기회다. 장외시세 10.4조 대비 약 45% 높은 가격이며, 상장 경로까지 확보된다. 반대로 네이버 주주 관점에서는
+<strong>사이클 저점의 자산을 고점 밸류로 인수</strong>하는 구도이므로, 시너지 실현 여부가 정당화의 전제가 된다.</p>
+
+<!-- ================= 7. RISK ================= -->
+<h2 class="pb"><span class="num">07</span>리스크 및 촉매</h2>
+
+<h3>7.1 주요 리스크</h3>
+<table>
+  <thead><tr><th class="l" style="width:24%">리스크</th><th class="l" style="width:46%">내용</th><th style="width:12%">영향도</th><th class="l" style="width:18%">밸류 영향</th></tr></thead>
+  <tbody>
+    <tr><td class="l">대주주 지분 규제</td><td class="l">거래소 대주주 20% 상한 도입 시 100% 자회사 편입 구조 불성립</td><td class="c"><span class="tag r">최상</span></td><td class="l">딜 무산 &rarr; Bear</td></tr>
+    <tr><td class="l">거래대금 구조적 축소</td><td class="l">국내 5대 거래소 2분기 거래대금 전년비 &minus;49.5%, 회복 시점 불투명</td><td class="c"><span class="tag r">상</span></td><td class="l">정상화 이익 하향</td></tr>
+    <tr><td class="l">수수료 의존 97%</td><td class="l">단일 수익원, 수수료 방어전으로 take rate 하락 압력</td><td class="c"><span class="tag r">상</span></td><td class="l">목표배수 하향</td></tr>
+    <tr><td class="l">주식교환 재연기·무산</td><td class="l">2026.9.30 &rarr; 12.31 2차 연기, 추가 연기 또는 철회 가능성 명시</td><td class="c"><span class="tag y">중상</span></td><td class="l">프리미엄 소멸</td></tr>
+    <tr><td class="l">보유 BTC 평가손</td><td class="l">BTC 16,643개, 2025년 말 장부가 대비 약 5,400억원 평가 하락 잠재</td><td class="c"><span class="tag y">중</span></td><td class="l">비영업자산 &minus;0.5조</td></tr>
+    <tr><td class="l">FIU 제재 항소심</td><td class="l">1심 승소했으나 금융위 즉각 항소, 2심 결과에 따라 영업정지 재현 가능</td><td class="c"><span class="tag y">중</span></td><td class="l">일시적 매출 훼손</td></tr>
+    <tr><td class="l">스테이블코인 점유율</td><td class="l">스테이블코인 거래는 코인원 34.8% 1위 &mdash; 업비트 우위 미확보</td><td class="c"><span class="tag y">중</span></td><td class="l">Bull 확률 하향</td></tr>
+    <tr><td class="l">입법 일정 지연</td><td class="l">디지털자산기본법 논의가 지방선거 이후로 순연, 불확실성 장기화</td><td class="c"><span class="tag y">중</span></td><td class="l">할인율 상승</td></tr>
+  </tbody>
+</table>
+
+<h3>7.2 촉매 (Re-rating Triggers)</h3>
+<ul>
+  <li><strong>주식교환 완료 (2026년 12월 31일 목표)</strong> &mdash; 딜 리스크 해소 시 장외시세와 산정가액의
+      갭이 축소되는 방향으로 재평가. 가장 임박한 촉매.</li>
+  <li><strong>디지털자산기본법 통과 및 대주주 규제 완화 확정</strong> &mdash; 규제 할인 제거. Bull 시나리오 진입 조건.</li>
+  <li><strong>원화 스테이블코인 발행 인가 획득</strong> &mdash; 수수료 외 첫 구조적 수익원. 다만 '51% 룰' 향방에 종속.</li>
+  <li><strong>국내 가상자산 현물 ETF 도입</strong> &mdash; 기관 자금 유입 경로 확보, 거래대금 저변 확대.</li>
+  <li><strong>네이버파이낸셜 IPO 가시화</strong> &mdash; 비상장 유동성 할인 소멸. 다만 최대 7년의 장기 과제.</li>
+  <li><strong>거래대금 반등</strong> &mdash; 매출 대비 이익 탄력이 크므로 회복 국면 진입 시 이익 회복 속도는 빠름.</li>
+</ul>
+
+<!-- ================= 8. CONCLUSION ================= -->
+<h2><span class="num">08</span>결론</h2>
+
+<div class="callout">
+  <span class="t">평가 결론</span>
+  <table style="margin:2mm 0 0 0">
+    <tbody>
+      <tr class="tot"><td class="l">적정 기업가치 (중심값)</td><td>10.9조원</td><td class="l">레인지 9.5조 ~ 12.5조원</td></tr>
+      <tr class="hl"><td class="l">적정 주당가치</td><td>317,000원</td><td class="l">발행주식 약 3,440만주 기준</td></tr>
+      <tr><td class="l">주식교환 산정가액 대비</td><td>&minus;28%</td><td class="l">산정가액 15.1조 / 주당 439,252원</td></tr>
+      <tr><td class="l">장외시세 대비</td><td>+5%</td><td class="l">장외 10.4조 / 주당 302,000원 (2026.4)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>두나무는 <strong>훌륭한 사업을 가진 회사가 최악의 사이클을 지나고 있는</strong> 전형적 사례다.
+60%의 과점 점유율, 순현금 재무구조, 적자 없이 사이클을 통과하는 원가구조는 모두 견고하다.
+문제는 그 사업이 <strong>거래대금이라는 단 하나의 변수</strong>에 97% 의존한다는 것이고, 그 변수가 1년 만에 반토막 났다는 것이다.</p>
+
+<p>본 평가는 사이클 저점 실적(2026E 영업이익 2,300억)이 아니라 <strong>정상화 이익(7,000억)</strong>을 기준으로
+삼았다. 그럼에도 10.9조원이라는 결과는 네이버파이낸셜 산정가액 15.1조원에 <strong>28% 미치지 못한다</strong>.
+이 갭은 분석의 오류가 아니라, <strong>산정가액이 담고 있는 옵션가치의 크기</strong>다 &mdash;
+원화 스테이블코인 사업권, 네이버 트래픽 결합, 그리고 경영권.</p>
+
+<p>따라서 판단은 다음과 같이 정리된다.</p>
+<ul>
+  <li><strong>15.1조를 정당화하려면</strong> 정상화 영업이익 1.1조원(2024년 최호황 수준의 항구화) + 배수 12~13배가
+      동시에 성립해야 한다. 현재의 규제·경쟁 지형에서 이는 낙관적 가정이다.</li>
+  <li><strong>10~12조원 구간</strong>은 장외시장, FI 장부가, 본 리포트의 SOTP가 모두 수렴하는 지대로,
+      현 시점 두나무의 본질가치로 보는 것이 타당하다.</li>
+  <li>따라서 <strong>두나무 밸류에이션의 다음 방향은 실적이 아니라 입법이 결정한다.</strong>
+      디지털자산기본법의 대주주 지분 규제와 스테이블코인 '51% 룰'이 어떻게 확정되는지가,
+      15.1조가 프리미엄으로 남을지 정당한 가격이 될지를 가른다.</li>
+</ul>
+
+<!-- ================= APPENDIX ================= -->
+<h2 class="pb"><span class="num">09</span>부록 &mdash; 데이터 출처</h2>
+
+<p class="note" style="font-size:8.6pt">본 리포트의 모든 수치는 아래 공개 자료에 기반한다. 추정치·가정은 본문에 명시적으로 구분 표기했다.</p>
+
+<table class="src">
+  <thead><tr><th class="l" style="width:30%">항목</th><th class="l">출처</th></tr></thead>
+  <tbody>
+    <tr><td class="l">2025년 연간 실적</td><td class="l">두나무 공식 뉴스룸 (dunamu.com/news/1695), 블로터</td></tr>
+    <tr><td class="l">2026년 1분기 실적</td><td class="l">두나무 분기보고서 (2026.5.15 공시), 뉴스핌</td></tr>
+    <tr><td class="l">2026년 상반기 실적</td><td class="l">두나무 반기보고서 (2026.8.14 공시), ZDNet Korea, 이투데이</td></tr>
+    <tr><td class="l">자본총계·예수부채·부채비율</td><td class="l">블로터 (2025년 결산 기준 분석)</td></tr>
+    <tr><td class="l">보유 가상자산·BTC 수량</td><td class="l">블로터 「코인 포트폴리오」, 전자신문, 업비트 실사보고서</td></tr>
+    <tr><td class="l">시장점유율·거래대금</td><td class="l">코인게코, 이투데이, 비즈워치, 디지털타임스</td></tr>
+    <tr><td class="l">주식교환 비율·기업가치</td><td class="l">인베스트조선, 머니투데이, 디일렉, 경향신문 (2025.11.26)</td></tr>
+    <tr><td class="l">주식교환 일정 연기</td><td class="l">파이낸셜뉴스, 아시아투데이 (2026.7)</td></tr>
+    <tr><td class="l">지분구조·블록딜</td><td class="l">이투데이, 딜사이트, 이데일리, 뉴스저널리즘 (2026.5)</td></tr>
+    <tr><td class="l">장외 시세</td><td class="l">증권플러스 비상장, 서울거래 비상장 (2026.4)</td></tr>
+    <tr><td class="l">배당 정책</td><td class="l">뉴스1, 전자신문 (2026.4)</td></tr>
+    <tr><td class="l">대주주 지분 규제</td><td class="l">디지털타임스, 한국경제, 알파경제 (2026.6~7)</td></tr>
+    <tr><td class="l">FIU 소송</td><td class="l">서울신문, 파이낸셜뉴스, 이투데이 (2026.4.9)</td></tr>
+    <tr><td class="l">코인베이스 비교지표</td><td class="l">companiesmarketcap, stockanalysis.com (2026.8)</td></tr>
+    <tr><td class="l">BTC 시세·환율</td><td class="l">2026.8.19 기준 약 $68,266 / 원달러 약 1,410원</td></tr>
+  </tbody>
+</table>
+
+<div class="callout warn" style="margin-top:6mm">
+  <span class="t">고지사항 (Disclaimer)</span>
+  본 문서는 공개된 언론 보도 및 공시 자료를 바탕으로 작성된 <strong>분석 자료</strong>로,
+  특정 증권의 매매를 권유하거나 투자 자문을 제공하지 않는다.
+  두나무는 비상장회사로서 재무제표 세부 항목이 완전히 공개되지 않으며,
+  <strong>자체 순현금 규모, 2026년 연간 추정치, 정상화 이익 수준은 본 리포트의 가정</strong>이다.
+  가상자산 시장의 특성상 실제 결과는 본 분석과 크게 다를 수 있으며,
+  투자 판단과 그 결과에 대한 책임은 이용자 본인에게 있다.
+</div>
+
+</body>
+</html>
