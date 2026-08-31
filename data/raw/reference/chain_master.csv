@@ -1,10 +1,14 @@
-chain_id,display_name,defillama_slug,coingecko_id,growthepie_id,token_symbol,layer,l2_type,vm,consensus,fee_destination,token_capture_type,is_burn_dominant,gas_token_is_native,mainnet_launch_date,token_launch_date,status,verified,source_url,verified_by,verified_date,notes
-ethereum,Ethereum,TODO,TODO,TODO,ETH,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
-solana,Solana,TODO,TODO,TODO,SOL,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
-bnb,BNB Chain,TODO,TODO,TODO,BNB,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
-avalanche,Avalanche,TODO,TODO,TODO,AVAX,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
-tron,Tron,TODO,TODO,TODO,TRX,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
-arbitrum,Arbitrum One,TODO,TODO,TODO,ARB,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,L2. l1_data_cost 확보 필요
-optimism,OP Mainnet,TODO,TODO,TODO,OP,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,L2. l1_data_cost 확보 필요
-base,Base,TODO,TODO,TODO,NONE,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,네이티브 토큰 부재 가능 -> 주표본 제외 검토
-polygon,Polygon PoS,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,토큰 마이그레이션 이력 확인 필요
+chain_id,display_name,token_symbol,layer,gas_token_is_native,expected_capture_type,expected_kappa,mainnet_launch_date,token_launch_date,sample_flag,exclusion_reason,evidence_tier,verified,source_url,verified_by,verified_date,notes
+ethereum,Ethereum,ETH,L1,TRUE,burn,high,2015-07,2015-07,main,,literature,FALSE,,,,EIP-1559 base fee 소각. priority fee는 검증자 귀속
+solana,Solana,SOL,L1,TRUE,burn,mid_to_low,2020-03,2020-04,main,,web_verified_partial,FALSE,https://cryptoslate.com/solana-validators-approve-100-allocation-of-priority-fees-ending-50-50-burn-split/,,,SIMD-96으로 우선순위수수료 소각 종료. kappa 시변 구성 필수
+bnb,BNB Chain,BNB,L1,TRUE,burn,high,2020-09,2017-07,main,,literature,FALSE,,,,BEP-95 실시간 소각 + 분기 auto-burn. 소각 재원 구분 필요
+avalanche,Avalanche,AVAX,L1,TRUE,burn,high,2020-09,2020-09,main,,literature,FALSE,,,,C-Chain 수수료 소각. 스테이킹 발행 높음
+polygon,Polygon PoS,POL,L1_sidechain,TRUE,mixed,mid,2020-05,2019-04,main,,web_verified_partial,FALSE,https://polygon.technology/blog/matic-to-pol-migration-is-99-complete-everything-you-need-to-know,,,MATIC->POL 2024-09-04 1:1 전환. 가격/시총 계열 접합 필수
+arbitrum,Arbitrum One,ARB,L2,FALSE,none,near_zero,2021-08,2023-03,main,,web_verified,FALSE,https://forum.arbitrum.foundation/t/rfc-arbitrum-gas-fees-sequencer-revenue/24730,,,가스=ETH. 시퀀서 수익 DAO 트레저리 귀속. 소각/바이백/배당 없음. Q4 핵심 대조군
+optimism,OP Mainnet,OP,L2,FALSE,none,near_zero,2021-12,2022-06,main,,web_verified,FALSE,https://crypto-economy.com/arbitrums-unlock-reveals-the-revenue-void-beneath-layer-2-scale/,,,가스=ETH. 시퀀서 수익 재단 공공재 재원. Q4 핵심 대조군
+base,Base,NONE,L2,FALSE,none,near_zero,2023-08,,case_study,S1 위반: 네이티브 토큰 부재로 피설명변수(가격/수익률/시총/FDV/유통량) 정의 불가,web_verified,FALSE,https://decrypt.co/resources/what-is-base-coinbases-layer-2-chain,,,회귀표본 제외. 매출은 수집하여 Q4 사례연구로 활용. 표본기간 중 토큰 출시되어도 미편입
+near,NEAR Protocol,NEAR,L1,TRUE,burn,mid_to_high,2020-04,2020-10,main,,literature,FALSE,,,,가스 70% 소각 30% 컨트랙트 리베이트로 알려짐. 검증 필요
+cosmoshub,Cosmos Hub,ATOM,L1,TRUE,staking_fee_share,mid,2019-03,2019-03,main_conditional,S4 미달 가능: 절대 수수료 규모 과소 및 제공업체 커버리지 불확실. G3에서 기계적 판정,literature,FALSE,,,,고발행 저매출 극단사례로 Q6 검정력 기여. 탈락 시 대체편입 규칙 8.7 적용
+aptos,Aptos,APT,L1,TRUE,burn,mid,2022-10,2022-10,main,,literature,FALSE,,,,수수료 소각 비중 및 검증자 배분 변경 이력 확인 필요
+sui,Sui,SUI,L1,TRUE,burn,mid,2023-05,2023-05,main,,literature,FALSE,,,,스토리지 펀드 메커니즘으로 수수료 회계 특수. 정의 감사 필수
+tron,Tron,TRX,L1,TRUE,burn,high,2018-06,2017-09,main,,literature,FALSE,,,,에너지/대역폭 소각. 매출 대부분 USDT 전송에 의존 -> stablecoin_supply 통제 중요

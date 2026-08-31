@@ -1,1 +1,7 @@
-chain_id,event_date,event_name,category,description,affects_variables,source_url,verified,verified_by,verified_date
+chain_id,event_date,event_name,category,description,affects_variables,evidence_tier,source_url,verified,verified_by,verified_date
+ethereum,2021-08-05,EIP-1559,fee_mechanism,base fee 소각 개시. priority fee는 검증자 귀속,burned_usd|capture_ratio|protocol_revenue_usd,literature,,FALSE,,
+ethereum,2022-09-15,The Merge,issuance,PoW->PoS 전환으로 신규 발행 급감,token_incentives_usd|net_supply_growth,literature,,FALSE,,
+ALL,2022-11-11,FTX collapse,market_regime,시장 체제 전환,regime|mkt_ret,literature,,FALSE,,
+ALL_L2,2024-03-13,EIP-4844 (blob),cost_structure,L2의 L1 DA 비용 급락,l1_data_cost_usd|protocol_revenue_usd,literature,,FALSE,,
+polygon,2024-09-04,MATIC to POL migration,token_identity,1:1 토큰 전환. CoinGecko 네이티브 코인 ID 변경,price_usd|mcap_usd|circ_supply|fdv_usd,web_verified,https://polygon.technology/blog/matic-to-pol-migration-is-99-complete-everything-you-need-to-know,FALSE,,
+solana,2025-TBD,SIMD-96,fee_mechanism,우선순위 수수료 100% 검증자 귀속. 기존 50% 소각 종료. 인플레이션 약 4.6%로 상승,protocol_revenue_usd|capture_ratio|burned_usd|token_incentives_usd,web_verified_date_conflict,https://cryptoslate.com/solana-validators-approve-100-allocation-of-priority-fees-ending-50-50-burn-split/,FALSE,,활성화일 출처간 불일치 2025-02 vs 2025 중반. Phase1 온체인 확정 필요

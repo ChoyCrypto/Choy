@@ -38,15 +38,17 @@ Choy/
 │   │   ├── explorer/
 │   │   ├── fred/
 │   │   └── reference/                 # 수작업 관리 기준정보 (git 추적)
-│   │       ├── chain_master.csv       # 체인 분류·매핑·검증근거
+│   │       ├── chain_master.csv       # 체인 분류·매핑·표본판정·검증근거
+│   │       ├── fee_split_rules.csv    # ⭐ 체인×기간 수수료 배분규칙 (표준화 입력)
 │   │       ├── buyback_events.csv     # 바이백 공시 수작업 수집
-│   │       └── mechanism_changes.csv  # EIP-1559/Merge/4844 등 이벤트
+│   │       └── mechanism_changes.csv  # EIP-1559/Merge/4844/SIMD-96/POL전환
 │   │
 │   └── processed/
 │       ├── daily_panel.parquet        # 일간 정규화 패널 (중간 산출)
 │       ├── monthly_panel.parquet      # 월간 집계 패널
 │       ├── analysis_panel.parquet     # ⭐ 최종 분석 패널 (파생변수·필터 적용)
-│       └── analysis_panel.schema.json # 최종 패널의 열 정의·dtype·결측률
+│       ├── analysis_panel.schema.json # 최종 패널의 열 정의·dtype·결측률
+│       └── provider_crosswalk.csv     # ⭐ 제공업체 필드 ↔ 본 프로젝트 변수 매핑
 │
 ├── src/
 │   ├── __init__.py
