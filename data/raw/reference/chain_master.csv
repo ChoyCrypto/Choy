@@ -1,0 +1,10 @@
+chain_id,display_name,defillama_slug,coingecko_id,growthepie_id,token_symbol,layer,l2_type,vm,consensus,fee_destination,token_capture_type,is_burn_dominant,gas_token_is_native,mainnet_launch_date,token_launch_date,status,verified,source_url,verified_by,verified_date,notes
+ethereum,Ethereum,TODO,TODO,TODO,ETH,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
+solana,Solana,TODO,TODO,TODO,SOL,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
+bnb,BNB Chain,TODO,TODO,TODO,BNB,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
+avalanche,Avalanche,TODO,TODO,TODO,AVAX,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
+tron,Tron,TODO,TODO,TODO,TRX,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,Phase1에서 검증 후 기입
+arbitrum,Arbitrum One,TODO,TODO,TODO,ARB,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,L2. l1_data_cost 확보 필요
+optimism,OP Mainnet,TODO,TODO,TODO,OP,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,L2. l1_data_cost 확보 필요
+base,Base,TODO,TODO,TODO,NONE,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,네이티브 토큰 부재 가능 -> 주표본 제외 검토
+polygon,Polygon PoS,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,active,FALSE,,,,토큰 마이그레이션 이력 확인 필요

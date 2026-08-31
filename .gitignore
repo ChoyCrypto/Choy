@@ -1,0 +1,25 @@
+# 대용량 원본 API 응답 — .meta.json(엔드포인트+수집일+sha256)으로 재현성 보장
+data/raw/*/*.json
+data/raw/*/*.csv
+data/raw/*/*.parquet
+!data/raw/reference/
+!data/raw/reference/*.csv
+!data/raw/**/*.meta.json
+
+# 중간·최종 처리 데이터 (스크립트로 재생성)
+data/processed/*.parquet
+
+# 로그 (json 검증 결과는 추적)
+logs/*.log
+!logs/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 차트 원본은 추적, 임시 파일만 제외
+*.tmp
+.DS_Store
