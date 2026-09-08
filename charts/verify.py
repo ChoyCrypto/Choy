@@ -22,6 +22,10 @@ from pathlib import Path
 
 import requests
 
+import certs
+
+TLS_STATUS = certs.setup()
+
 sys.path.insert(0, str(Path(__file__).parent))
 
 from glassnode import ENDPOINTS
@@ -76,6 +80,11 @@ def check(endpoint: str, api_key: str, timeout: int = 20) -> tuple[str, str]:
     try:
         r = requests.get(METADATA, params={"path": f"/{endpoint}", "api_key": api_key},
                          timeout=timeout)
+    except requests.exceptions.SSLError:
+        return WARN, ("TLS 인증서 검증 실패 — 사내 프록시가 HTTPS 를 검사하는 환경입니다.\n"
+                      "  해결: python -m pip install truststore   (설치 후 다시 실행)\n"
+                      "  그래도 안 되면 사내 루트 인증서를 .pem 으로 내보낸 뒤\n"
+                      '  $env:REQUESTS_CA_BUNDLE = "C:\\경로\\corp-root.pem" 로 지정하세요.')
     except requests.RequestException as e:
         return WARN, f"요청 실패: {e}"
 
@@ -122,6 +131,8 @@ def main() -> int:
     if not api_key:
         print("GLASSNODE_API_KEY 환경변수를 설정해 주세요.")
         return 1
+
+    print(f"TLS: {TLS_STATUS}\n")
 
     if args.search:
         try:

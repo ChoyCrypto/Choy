@@ -15,6 +15,10 @@ from pathlib import Path
 import pandas as pd
 import requests
 
+import certs
+
+certs.setup()
+
 API = "https://api.glassnode.com/v1/metrics"
 DATA_DIR = Path(__file__).parent / "data"
 

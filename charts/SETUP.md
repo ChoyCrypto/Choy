@@ -82,3 +82,30 @@ rm -f data/btc_*.csv data/eth_price.csv
 Claude Code 를 **최윤영님 PC 터미널에서** 실행하면 (`npm i -g @anthropic-ai/claude-code`
 후 `claude`), 그때는 로컬 네트워크를 쓰므로 Glassnode 호출과 차트 생성, 데이터
 이상치 확인까지 대화로 시킬 수 있다. 크롬 세션은 여전히 못 쓰지만 API 키로 충분하다.
+
+## 사내망에서 SSL 인증서 에러가 날 때
+
+금융사 사내망은 HTTPS 를 중간에서 복호화·재서명하는 경우가 많다. 이때 이런 에러가 난다.
+
+```
+SSLError: certificate verify failed: self-signed certificate in certificate chain
+```
+
+지표 경로 문제가 아니라 **요청이 Glassnode 까지 도달하지 못한 것**이다. 사내 루트
+인증서는 윈도우 인증서 저장소에 이미 등록돼 있으므로, 파이썬이 그 저장소를 쓰게 하면 된다.
+
+```powershell
+python -m pip install truststore
+python verify.py
+```
+
+`requirements.txt` 에 포함돼 있어 재설치하면 자동으로 깔린다. 실행 시 첫 줄에
+`TLS: OS 인증서 저장소 사용 (truststore)` 이 찍히면 적용된 것이다.
+
+그래도 안 되면 사내 루트 인증서를 `.pem` 으로 내보내 직접 지정한다.
+
+```powershell
+$env:REQUESTS_CA_BUNDLE = "C:\경로\corp-root.pem"
+```
+
+인증서 검증을 끄는 방법(`verify=False`)은 통신 내용이 노출될 수 있으므로 쓰지 않는다.
