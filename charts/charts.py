@@ -71,6 +71,8 @@ def _etf_bar(key, name):
         ax.axhline(0, color=style.AXIS_GRAY, linewidth=0.6)
         style.finish(fig, ax, unit_left=L["mn"])
         return fig, name
+
+    build.__name__ = name
     return build
 
 
