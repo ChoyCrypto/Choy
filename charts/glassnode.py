@@ -79,9 +79,9 @@ def fetch(key: str, since=None, until=None, *, refresh: bool = False) -> pd.Data
         )
 
     endpoint, params = ENDPOINTS[key]
-    resp = requests.get(f"{API}/{endpoint}",
-                        params={**params, "api_key": api_key, "i": "24h"},
-                        timeout=30)
+    # 주기(i)와 통화(c)는 기본값을 두되 ENDPOINTS 쪽 설정이 우선한다
+    query = {"i": "24h", **params, "api_key": api_key}
+    resp = requests.get(f"{API}/{endpoint}", params=query, timeout=30)
     resp.raise_for_status()
     rows = resp.json()
     if not rows:
