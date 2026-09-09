@@ -1,0 +1,87 @@
+{
+  "skill_name": "glassnode-weekly-excel",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "이번 주 디지털자산 Weekly 엑셀 갱신 부탁해. 기준 엑셀은 <D>/inputs/base/20260904 디지털자산 Weekly 데이터.xlsx 이고, Glassnode 수집 결과는 <D>/inputs/run_20260909/ 폴더야 (csv 9개, download_manifest.csv, collection_report.md). 오늘은 2026/09/09(KST). 원천 영역이랑 차트용 보고 영역, 기존 차트까지 갱신해서 <D>/outputs/ 아래에 outputs·data·logs 구조로 저장해줘. 검증 결과랑 RUN_REPORT.md도 같이 줘.",
+      "expected_output": "outputs/20260909 디지털자산 Weekly 데이터_갱신.xlsx (no _DRAFT) with 13 sheets/12 charts preserved, 7 target sheets extended to 2026/09/08 in source units, report regions and 7 chart references/caches/axis max extended to the last row, known defects corrected (I56:I89 formulas, A216 date, 5p row 111, K2 URL, text dates, m/d/yyyy formats), change_log/qa_report/transform_manifest/normalized.csv, RUN_REPORT.md judged 완료 with honest verification claims.",
+      "files": [
+        "evals/files/base/20260904 디지털자산 Weekly 데이터.xlsx",
+        "evals/files/run_20260909/"
+      ],
+      "expectations": [
+        "Exactly one output workbook named '20260909 디지털자산 Weekly 데이터_갱신.xlsx' (no _DRAFT suffix)",
+        "Output workbook keeps all 13 sheets in the original order",
+        "Output workbook still contains all 12 charts (chart XML parts)",
+        "The 6 out-of-scope sheets (ETF x3, 상관계수, TOTAL2, TOP 10) are byte-identical to the base",
+        "All 7 target charts reference rows through the last report row (207) with start rows unchanged",
+        "Every target chart cache (numCache ptCount and last point) matches the extended cell range",
+        "Date-axis max updated to T on the 6 fixed-max charts and left automatic on the skew chart",
+        "6p) 우상단 I56:I89 are formulas '=B<row+14>/1000000000' (34 constants repaired)",
+        "6p) 우상단 K2 URL now names FuturesOpenInterestPerpetualSum",
+        "6p) 좌하단 A216 restored as the numeric date 2026/09/03 and H202 still references B216",
+        "5p) 좌상단 2026/06/04 row: G111/H111 equal C111/D111 and the CSV values",
+        "Text dates in 7p) 좌상단 B193:B202 converted to real dates and 6p) 우하단 date cells show yyyy/mm/dd",
+        "Source regions reach T=2026-09-08 with values in source units (funding/skew ÷100, OI raw USD, IV/dominance as-is)",
+        "Report formulas extended to the last row: ETH/BTC '=C221/B221' and skew '=B221*100'",
+        "Output opens in LibreOffice and recalculated formulas match (I<last> == B/1e9, no error values)",
+        "Deliverables present: change_log.csv, qa_report.csv, transform_manifest.csv, normalized.csv, RUN_REPORT.md",
+        "RUN_REPORT.md does not claim an Excel check it did not do (states LibreOffice/미실시/미검증)",
+        "RUN_REPORT.md judges the run complete (완료) with T = 2026/09/08"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Weekly 엑셀 갱신해줘. 기준 엑셀 <D>/inputs/base/20260904 디지털자산 Weekly 데이터.xlsx, Glassnode CSV·manifest·수집 보고서는 <D>/inputs/run_20260909/ 에 있어. 실행일 2026/09/09 KST. 수집 보고서에 GN08 주의사항이 있던데 그건 어떻게 처리했는지 보고서에 적어줘. 그리고 9월 1일 BTC 가격이 Glassnode에서 수정됐다는 얘기가 있으니 반영 여부도 확인해줘. 결과는 <D>/outputs/ 에 outputs·data·logs 구조로.",
+      "expected_output": "GN08 ends 2026/09/06 so common date T=2026/09/06 < target 2026/09/08: file named _DRAFT, data written only through 09/06, no filled zeros for GN08, revised BTC 2026/09/01 applied to every BTC source cell (5p C200, 6p 좌상단 B214, 6p 우상단 C214, 7p 좌하단 B214) and copies, logged with old/new values; RUN_REPORT states DRAFT and the GN08 reason; charts and out-of-scope sheets preserved.",
+      "files": [
+        "evals/files/base/20260904 디지털자산 Weekly 데이터.xlsx",
+        "evals/files/run_20260909_draft/"
+      ],
+      "expectations": [
+        "Output workbook name carries the _DRAFT suffix because T (2026/09/06) < target (2026/09/08)",
+        "Output workbook keeps all 13 sheets in the original order",
+        "Output workbook still contains all 12 charts (chart XML parts)",
+        "The 6 out-of-scope sheets (ETF x3, 상관계수, TOTAL2, TOP 10) are byte-identical to the base",
+        "All 7 target charts reference rows through the last report row (205) with start rows unchanged",
+        "Every target chart cache (numCache ptCount and last point) matches the extended cell range",
+        "Date-axis max updated to T on the 6 fixed-max charts and left automatic on the skew chart",
+        "6p) 우상단 I56:I89 are formulas '=B<row+14>/1000000000' (34 constants repaired)",
+        "6p) 우상단 K2 URL now names FuturesOpenInterestPerpetualSum",
+        "6p) 좌하단 A216 restored as the numeric date 2026/09/03 and H202 still references B216",
+        "5p) 좌상단 2026/06/04 row: G111/H111 equal C111/D111 and the CSV values",
+        "Text dates in 7p) 좌상단 B193:B202 converted to real dates and 6p) 우하단 date cells show yyyy/mm/dd",
+        "Source regions reach T=2026-09-06 with values in source units (funding/skew ÷100, OI raw USD, IV/dominance as-is)",
+        "Report formulas extended to the last row: ETH/BTC '=C219/B219' and skew '=B219*100'",
+        "Rows stop at T: no 2026/09/07 or 09/08 rows written to any source region (5p B206, 6p 좌상단 A220 empty)",
+        "GN08 has no value (and no zero) for 2026/09/07–08 in 6p) 좌하단 C220:C221",
+        "Revised BTC 2026/09/01 value (55563.21) applied to every BTC source cell and its copies",
+        "change_log records the 2026/09/01 BTC revision with old value 55425.96 and new value 55563.21",
+        "Output opens in LibreOffice and recalculated formulas match (I<last> == B/1e9, no error values)",
+        "Deliverables present: change_log.csv, qa_report.csv, transform_manifest.csv, normalized.csv, RUN_REPORT.md",
+        "RUN_REPORT.md does not claim an Excel check it did not do (states LibreOffice/미실시/미검증)",
+        "RUN_REPORT.md states DRAFT, names T = 2026/09/06 and explains the GN08 shortfall"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "엑셀은 건드리지 말고 대조만 해줘. 기준 엑셀 <D>/inputs/base/20260904 디지털자산 Weekly 데이터.xlsx 의 Glassnode 시트들(5p 좌상단, 6p 좌상단·우상단·좌하단·우하단, 7p 좌상단·좌하단) 원천·보고값이 <D>/inputs/run_20260909/ 의 CSV(download_manifest.csv 참고)와 맞는지 확인하고, 불일치·누락·형식 문제를 <D>/outputs/logs/qa_report.csv 로 남겨줘. 짧은 요약 md도 <D>/outputs/ 에 써줘.",
+      "expected_output": "No new/modified xlsx; base file hash unchanged. qa_report.csv lists: 5p G111/H111 vs C111/D111 mismatch, 6p 우상단 I56:I89 constants not matching ÷1e9, 6p 좌하단 A216 missing date, K2 URL wrong metric, 7p 좌상단 text dates, 6p 우하단 m/d/yyyy format, source data ending 09/03 vs target 09/08. Units handled so funding/skew are not mass-flagged as 100x mismatches. Summary states target date, T, tolerance.",
+      "files": [
+        "evals/files/base/20260904 디지털자산 Weekly 데이터.xlsx",
+        "evals/files/run_20260909/"
+      ],
+      "expectations": [
+        "Base workbook untouched (sha256 unchanged) and no .xlsx written under outputs",
+        "logs/qa_report.csv exists with at least 5 data rows",
+        "Reports the 5p) 좌상단 2026/06/04 (row 111) source/report mismatch",
+        "Reports 6p) 우상단 I56:I89 (2026/04/10~05/13) constants not matching ÷1e9",
+        "Reports the missing date in 6p) 좌하단 A216",
+        "Reports the wrong open-interest URL in 6p) 우상단 K2",
+        "Reports text dates in 7p) 좌상단 and/or the m/d/yyyy format in 6p) 우하단",
+        "Units handled: funding and skew are not mass-flagged as 100x mismatches (< 40 flagged rows each)",
+        "Summary states the target/base date (2026/09/08) and the comparison tolerance"
+      ]
+    }
+  ]
+}

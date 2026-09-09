@@ -1,0 +1,89 @@
+{
+  "_comment": "Target regions of the Weekly workbook. Rows: row 1 header, row 2 = start date, one row per UTC day (no gaps). {src:GNxx} in a template resolves to the source cell of the same date in the same sheet. Adjust a copy of this file when inspect_workbook.py reports a mismatch with the real workbook.",
+  "date_format": "yyyy/mm/dd",
+  "chart_axis_min": "2026/06/04",
+  "csv_retention_start": "2026/01/01",
+  "required_datasets": ["GN01", "GN02", "GN03", "GN04", "GN05", "GN06", "GN07", "GN08", "GN09"],
+  "metrics": {
+    "GN01": {"symbol": "BTC", "metric_path": "market.PriceUsdClose", "source_unit": "usd", "label": "BTC 가격(USD)"},
+    "GN02": {"symbol": "ETH", "metric_path": "market.PriceUsdClose", "source_unit": "usd", "label": "ETH 가격(USD)"},
+    "GN03": {"symbol": "BTC", "metric_path": "derivatives.FuturesFundingRatePerpetual", "source_unit": "ratio", "label": "무기한 펀딩비(소수 비율)"},
+    "GN04": {"symbol": "BTC", "metric_path": "derivatives.FuturesOpenInterestPerpetualSum", "source_unit": "usd", "label": "무기한 미결제약정 합계(USD)"},
+    "GN05": {"symbol": "BTC", "metric_path": "derivatives.OptionsAtmImpliedVolatility1Month", "source_unit": "percent", "label": "ATM IV 1개월(%)"},
+    "GN06": {"symbol": "BTC", "metric_path": "derivatives.OptionsAtmImpliedVolatility3Months", "source_unit": "percent", "label": "ATM IV 3개월(%)"},
+    "GN07": {"symbol": "BTC", "metric_path": "derivatives.Options25DeltaSkew1Month", "source_unit": "ratio", "label": "25델타 스큐 1개월(소수 비율)"},
+    "GN08": {"symbol": "BTC", "metric_path": "derivatives.Options25DeltaSkew6Months", "source_unit": "ratio", "label": "25델타 스큐 6개월(소수 비율)"},
+    "GN09": {"symbol": "BTC", "metric_path": "market.BtcDominance", "source_unit": "percent", "label": "BTC 도미넌스(%)"}
+  },
+  "unit_factors": {
+    "usd->usd": 1,
+    "percent->percent": 1,
+    "ratio->ratio": 1,
+    "percent->ratio": 0.01,
+    "ratio->percent": 100
+  },
+  "sheets": [
+    {
+      "name": "5p) 좌상단",
+      "source": {"date_col": "B", "start": "2026/02/15", "columns": {"C": "GN01", "D": "GN02"}},
+      "report": {"date_col": "F", "start": "2026/02/15", "columns": {
+        "G": {"kind": "copy", "inputs": ["GN01"], "expr": "GN01", "template": "={src:GN01}"},
+        "H": {"kind": "copy", "inputs": ["GN02"], "expr": "GN02", "template": "={src:GN02}"}
+      }},
+      "chart": {"cat_col": "F", "ref_start_row": 13, "fixed_axis_max": true}
+    },
+    {
+      "name": "6p) 좌상단",
+      "source": {"date_col": "A", "start": "2026/02/01", "columns": {"B": "GN01", "C": "GN03"}},
+      "report": {"date_col": "F", "start": "2026/02/15", "columns": {
+        "G": {"kind": "copy", "inputs": ["GN01"], "expr": "GN01", "template": "={src:GN01}"},
+        "H": {"kind": "copy", "inputs": ["GN03"], "expr": "GN03", "template": "={src:GN03}"}
+      }},
+      "chart": {"cat_col": "F", "ref_start_row": 2, "fixed_axis_max": true},
+      "url_cells": {"J1": "GN03"}
+    },
+    {
+      "name": "6p) 우상단",
+      "source": {"date_col": "A", "start": "2026/02/01", "columns": {"B": "GN04", "C": "GN01"}},
+      "report": {"date_col": "G", "start": "2026/02/15", "columns": {
+        "H": {"kind": "copy", "inputs": ["GN01"], "expr": "GN01", "template": "={src:GN01}"},
+        "I": {"kind": "formula", "inputs": ["GN04"], "expr": "GN04/1000000000", "template": "={src:GN04}/1000000000"}
+      }},
+      "chart": {"cat_col": "G", "ref_start_row": 13, "fixed_axis_max": true},
+      "url_cells": {"K2": "GN04"}
+    },
+    {
+      "name": "6p) 좌하단",
+      "source": {"date_col": "A", "start": "2026/02/01", "columns": {"B": "GN07", "C": "GN08"}},
+      "report": {"date_col": "G", "start": "2026/02/15", "columns": {
+        "H": {"kind": "formula", "inputs": ["GN07"], "expr": "GN07*100", "template": "={src:GN07}*100"},
+        "I": {"kind": "formula", "inputs": ["GN08"], "expr": "GN08*100", "template": "={src:GN08}*100"}
+      }},
+      "chart": {"cat_col": "G", "ref_start_row": 13, "fixed_axis_max": false},
+      "url_cells": {"L1": "GN07"}
+    },
+    {
+      "name": "6p) 우하단",
+      "source": {"date_col": "A", "start": "2026/02/01", "columns": {"B": "GN05", "C": "GN06"}},
+      "report": {"date_col": "E", "start": "2026/02/15", "columns": {
+        "F": {"kind": "copy", "inputs": ["GN05"], "expr": "GN05", "template": "={src:GN05}"},
+        "G": {"kind": "copy", "inputs": ["GN06"], "expr": "GN06", "template": "={src:GN06}"}
+      }},
+      "chart": {"cat_col": "E", "ref_start_row": 13, "fixed_axis_max": true}
+    },
+    {
+      "name": "7p) 좌상단",
+      "source": {"date_col": "B", "start": "2026/02/15", "columns": {"C": "GN09"}},
+      "report": {"date_col": "B", "start": "2026/02/15", "same_as_source": true, "columns": {}},
+      "chart": {"cat_col": "B", "ref_start_row": 13, "fixed_axis_max": true}
+    },
+    {
+      "name": "7p) 좌하단",
+      "source": {"date_col": "A", "start": "2026/02/01", "columns": {"B": "GN01", "C": "GN02"}},
+      "report": {"date_col": "F", "start": "2026/02/15", "columns": {
+        "G": {"kind": "formula", "inputs": ["GN02", "GN01"], "expr": "GN02/GN01", "template": "={src:GN02}/{src:GN01}"}
+      }},
+      "chart": {"cat_col": "F", "ref_start_row": 2, "fixed_axis_max": true}
+    }
+  ]
+}
